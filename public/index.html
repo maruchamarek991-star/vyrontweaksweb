@@ -665,7 +665,8 @@ function renderGD(){
  const el=document.getElementById('gl');
  if(!el)return;
  try{
-  el.innerHTML=P.map((x,i)=>'<details'+(i===0?' open':'')+'><summary><span><small>'+L[PM[i].c]+'</small>'+x[0]+'</span><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><ol>'+(i===2?tempSteps():[1,2,3,5].map(n=>L['gs'+n])).map(t=>'<li>'+t+'</li>').join('')+'</ol></details>').join('');
+  const i=2;
+  el.innerHTML='<details open><summary><span><small>'+L[PM[i].c]+'</small>'+P[i][0]+'</span><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><ol>'+tempSteps().map(t=>'<li>'+t+'</li>').join('')+'</ol></details>';
  }catch(e){
   console.error('renderGD failed:',e);
   el.innerHTML='<p style="color:#d8d0e8">Guides failed to load. Please refresh the page or contact support.</p>';
